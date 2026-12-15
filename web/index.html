@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventDesk — Учёт мероприятий</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div><strong>EventDesk</strong><span>Учёт мероприятий</span></div>
+    <div id="account" hidden><span id="account-name"></span><button id="logout" type="button" class="secondary">Выйти</button></div>
+  </header>
+  <main>
+    <p id="message" role="status" hidden></p>
+    <section id="login-view" class="card narrow">
+      <h1>Вход в систему</h1>
+      <form id="login">
+        <label>Логин<input name="login" autocomplete="username" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Войти</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <nav aria-label="Разделы">
+        <button data-panel="events" aria-pressed="true">Мероприятия</button>
+        <button data-panel="reports" aria-pressed="false">Отчёты</button>
+        <button data-panel="admin" aria-pressed="false" id="admin-tab" hidden>Администрирование</button>
+      </nav>
+      <section id="events" class="card">
+        <div class="section-title"><h1>Мероприятия</h1><button id="add-event" type="button">Добавить мероприятие</button></div>
+        <form id="search" class="inline"><label>Поиск по названию<input name="q" maxlength="150"></label><button class="secondary">Найти</button></form>
+        <div id="events-table" class="table-wrap"></div>
+        <form id="registration" class="inline" hidden>
+          <label>Мероприятие<select required name="event_id"></select></label>
+          <label>Участник<select required name="participant_id"></select></label>
+          <button name="action" value="register">Зарегистрировать</button>
+          <button name="action" value="cancel" class="secondary">Отменить регистрацию</button>
+        </form>
+      </section>
+      <section id="reports" class="card" hidden>
+        <h1>Отчёты</h1>
+        <label class="report-filter">Отчёт<select name="report" id="report-select">
+          <option value="inner">INNER JOIN — список мероприятий</option>
+          <option value="left">LEFT JOIN — загрузка площадок</option>
+          <option value="right">RIGHT JOIN — участники и мероприятия</option>
+          <option value="load">Сводка по площадкам</option>
+        </select></label>
+        <div id="report-table" class="table-wrap"></div>
+      </section>
+      <section id="admin" class="card" hidden>
+        <h1>Пользователи и аудит</h1>
+        <form id="add-user" class="inline">
+          <label>Новый логин<input name="login" pattern="[a-z][a-z0-9_]{2,30}" required></label>
+          <label>Временный пароль<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+          <label>Роль<select name="role"><option value="reader">Читатель</option><option value="editor">Редактор</option><option value="admin">Администратор</option></select></label>
+          <button>Создать пользователя</button>
+        </form>
+        <h2>Пользователи</h2><div id="user-table" class="table-wrap"></div>
+        <h2>Журнал изменений</h2><div id="audit-table" class="table-wrap"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="event-dialog">
+    <form id="event-form">
+      <h2 id="editor-title">Новое мероприятие</h2>
+      <label>Название<input name="title" maxlength="150" required></label>
+      <label>Дата и время (МСК)<input type="datetime-local" name="starts_at" required></label>
+      <label>Площадка<select name="venue_id" required></select></label>
+      <label>Организатор<select name="organizer_id" required></select></label>
+      <label>Статус<select name="status"><option value="planned">Запланировано</option><option value="done">Проведено</option><option value="cancelled">Отменено</option></select></label>
+      <p id="editor-message" role="alert"></p>
+      <div class="inline"><button>Сохранить</button><button type="button" class="secondary" id="close-editor">Отмена</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,39 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#14243b;background:#eef3f8;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+header{background:#122840;color:white;padding:16px max(5vw,24px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+header>div{display:flex;align-items:center;gap:13px}
+header strong{font-size:23px}
+header span{font-size:14px;color:#d4e4f7}
+main{max-width:1180px;padding:24px;margin:auto}
+.card,dialog{background:white;border:1px solid #d5dfec;border-radius:12px;padding:23px}
+.narrow{max-width:410px;margin:6vh auto}
+h1,h2{line-height:1.15;margin:0 0 16px}
+h1{font-size:27px}
+h2{font-size:20px;margin-top:12px}
+label{display:flex;gap:5px;flex-direction:column;font-weight:600;min-width:0}
+form{display:flex;flex-direction:column;gap:13px}
+form button{align-self:flex-start}
+.inline,.section-title,nav{display:flex;flex-direction:row;align-items:end;gap:10px;flex-wrap:wrap}
+.section-title{justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-title h1{margin:0}
+nav{margin-bottom:13px}
+nav button{color:#193653;background:#dfe9f3}
+nav button[aria-pressed=true],button{color:white;background:#22588e}
+button,input,select{font:inherit;border-radius:6px;border:1px solid #b1c2d5;padding:7px 10px}
+button{font-weight:600;cursor:pointer;border-color:transparent;white-space:nowrap}
+button:hover{filter:brightness(.92)}
+button.secondary{color:#1b3d60;background:#e8f0fa}
+button.danger{color:#8e202d;background:#fbe9ed}
+.table-wrap{overflow:auto;margin:15px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid #dbe5ed}
+th{background:#e8f0fa;white-space:nowrap}
+td button{font-size:13px;margin:2px}
+dialog{width:min(92vw,510px)}
+dialog::backdrop{background:#12284080}
+#message{padding:8px 14px;background:#d9ecf6;border-radius:6px}
+#message.error,#editor-message{color:#86283b}
+.report-filter{max-width:390px}
+@media(max-width:600px){header{flex-wrap:wrap}main{padding:12px}.card{padding:13px}h1{font-size:24px}}
