@@ -54,3 +54,26 @@ BEGIN
 END;
 $$;
 
+CREATE FUNCTION touch_event() RETURNS trigger LANGUAGE plpgsql
+SET search_path = eventdesk, pg_catalog AS $$
+BEGIN
+    NEW.updated_at := clock_timestamp();
+    RETURN NEW;
+END;
+$$;
+
+CREATE FUNCTION log_event() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = eventdesk, pg_catalog AS $$
+BEGIN
+    INSERT INTO event_audit(event_id, operation, actor, old_row, new_row)
+    VALUES (coalesce(NEW.id, OLD.id), TG_OP,
+            coalesce(nullif(current_setting('eventdesk.actor', true), ''), session_user),
+            CASE WHEN TG_OP <> 'INSERT' THEN to_jsonb(OLD) END,
+            CASE WHEN TG_OP <> 'DELETE' THEN to_jsonb(NEW) END);
+    RETURN NULL;
+END;
+$$;
+
+CREATE TRIGGER events_touch BEFORE UPDATE ON events FOR EACH ROW EXECUTE FUNCTION touch_event();
+CREATE TRIGGER events_audit AFTER INSERT OR UPDATE OR DELETE ON events
+FOR EACH ROW EXECUTE FUNCTION log_event();
